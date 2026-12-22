@@ -2,7 +2,7 @@ import { createServer } from 'node:http'
 import { fileURLToPath } from 'node:url'
 import sirv from 'sirv'
 
-const files = sirv(fileURLToPath(new URL('./dist/', import.meta.url)), {
+const files = sirv(fileURLToPath(new URL('./public/', import.meta.url)), {
   etag: true,
   gzip: true,
   brotli: true,

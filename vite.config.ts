@@ -12,7 +12,7 @@ export default defineConfig({
     sveltekit({
       alias: { '$lib': 'src/lib' },
       preprocess: vitePreprocess(),
-      adapter: process.env.PAYSUM_TARGET === 'node' ? adapterStatic({ pages: 'dist', precompress: true }) : vercel({ runtime: 'nodejs24.x' }),
+      adapter: process.env.PAYSUM_TARGET === 'node' ? adapterStatic({ pages: 'dist/public', precompress: true }) : vercel({ runtime: 'nodejs24.x' }),
     }),
   ],
   ssr: { noExternal: ['@lucide/svelte'] },
