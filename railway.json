@@ -5,7 +5,7 @@
     "buildCommand": "npm run build:node"
   },
   "deploy": {
-    "startCommand": "ORIGIN=https://ui.mypaysum.io npm run start:node",
+    "startCommand": "ORIGIN=https://ui.mypaysum.io exec node dist/index.js",
     "healthcheckPath": "/",
     "healthcheckTimeout": 60
   }
