@@ -6,15 +6,15 @@
   "type": "module",
   "scripts": {
     "dev": "vite dev",
-    "build:node": "PAYSUM_TARGET=node vite build && cp serve.mjs dist/index.js",
+    "build:node": "npm run build",
     "start:node": "node dist/index.js",
-    "build": "vite build",
+    "build": "vite build && cp serve.mjs dist/index.js",
     "preview": "vite preview",
-    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json"
+    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+    "start": "npm run start:node"
   },
   "devDependencies": {
     "@sveltejs/adapter-static": "4.0.2",
-    "@sveltejs/adapter-vercel": "^7.0.2",
     "@sveltejs/kit": "^3.2.0",
     "@sveltejs/vite-plugin-svelte": "^7.3.1",
     "@tailwindcss/vite": "^4.1.16",
