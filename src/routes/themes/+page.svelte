@@ -34,7 +34,6 @@
         <span
           class="mt-4 inline-flex h-8 items-center rounded-md px-3 text-[13px] font-medium text-white"
           style:background={theme.accent}
-          style:color="#ffffff"
         >
           Buy
         </span>

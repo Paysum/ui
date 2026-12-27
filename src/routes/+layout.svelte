@@ -30,10 +30,6 @@
     ...products,
   ]
 
-  function current(href: string) {
-    return path === href
-  }
-
   function navCurrent(href: string) {
     if (href === '/docs/components') return path.startsWith('/docs/')
     return path === href
@@ -96,7 +92,7 @@
               <li>
                 <a
                   href={item.href}
-                  class="block rounded-md px-2 py-1.5 text-sm {current(item.href)
+                  class="block rounded-md px-2 py-1.5 text-sm {path === item.href
                     ? 'bg-muted font-medium text-fg'
                     : 'text-muted-foreground hover:bg-muted/70 hover:text-fg'}"
                 >

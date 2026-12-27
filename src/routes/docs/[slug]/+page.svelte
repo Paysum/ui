@@ -1,6 +1,7 @@
 <script lang="ts">
   import CodeSample from '$lib/CodeSample.svelte'
   import Demo from '$lib/Demo.svelte'
+  import Installation from '$lib/Installation.svelte'
   import Preview from '$lib/Preview.svelte'
   import { docs } from '$lib/docs'
 
@@ -27,15 +28,7 @@
     </div>
 
     <h2 id="installation" class="mt-14 scroll-mt-24 text-2xl font-semibold tracking-tight">Installation</h2>
-    <p class="mt-3 max-w-xl text-sm leading-6 text-muted-foreground">
-      Copy these files. Import the component from the path you copied it to.
-    </p>
-    <div class="mt-4 overflow-hidden rounded-xl border border-line">
-      <CodeSample
-        svelte={'src/lib/components/' + doc.slug + '.svelte\nsrc/lib/utils.ts'}
-        react={'registry/react/' + doc.slug + '.tsx\nregistry/react/utils.ts'}
-      />
-    </div>
+    <Installation slug={doc.slug} />
 
     <h2 id="usage" class="mt-14 scroll-mt-24 text-2xl font-semibold tracking-tight">Usage</h2>
     <div class="mt-4 overflow-hidden rounded-xl border border-line">

@@ -1,5 +1,4 @@
 <script lang="ts">
-  import DollarSign from '@lucide/svelte/icons/dollar-sign'
   import ShoppingBag from '@lucide/svelte/icons/shopping-bag'
   import Badge from './components/badge.svelte'
   import Button from './components/button.svelte'

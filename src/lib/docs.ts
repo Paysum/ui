@@ -29,8 +29,6 @@ export const docs: Doc[] = [
     slug: 'button',
     title: 'Button',
     description: 'Dashboard and checkout action. Primary, secondary, outline, ghost.',
-    svelte: source(svelteFiles, 'button'),
-    react: source(reactFiles, 'button'),
     usage: {
       svelte: `<script>
   import Button from './button.svelte'
@@ -54,8 +52,6 @@ export function Pay() {
     slug: 'input',
     title: 'Input',
     description: 'A text field at the same height as the button.',
-    svelte: source(svelteFiles, 'input'),
-    react: source(reactFiles, 'input'),
     usage: {
       svelte: `<script>
   import Input from './input.svelte'
@@ -77,8 +73,6 @@ export function Email() {
     slug: 'card',
     title: 'Card',
     description: 'A hairline surface for a panel, a product, or a preview.',
-    svelte: source(svelteFiles, 'card'),
-    react: source(reactFiles, 'card'),
     usage: {
       svelte: `<script>
   import Card from './card.svelte'
@@ -102,8 +96,6 @@ export function Product() {
     slug: 'badge',
     title: 'Badge',
     description: 'Status on an order, a product, or a table row.',
-    svelte: source(svelteFiles, 'badge'),
-    react: source(reactFiles, 'badge'),
     usage: {
       svelte: `<script>
   import Badge from './badge.svelte'
@@ -121,8 +113,6 @@ export function Status() {
     slug: 'stat',
     title: 'Stat',
     description: 'A labeled number for the dashboard overview.',
-    svelte: source(svelteFiles, 'stat'),
-    react: source(reactFiles, 'stat'),
     usage: {
       svelte: `<script>
   import ShoppingBag from '@lucide/svelte/icons/shopping-bag'
@@ -137,25 +127,23 @@ export function Orders() {
 }`,
     },
   },
-]
+].map((doc) => ({
+  ...doc,
+  svelte: source(svelteFiles, doc.slug),
+  react: source(reactFiles, doc.slug),
+}))
 
 export const products = [
   {
     href: '/checkout',
     title: 'Checkout',
-    description: 'The embed buyers open from a store button.',
-    live: 'https://docs.paysum.io/embed',
   },
   {
     href: '/themes',
     title: 'Store themes',
-    description: 'Cards and type used on a storefront.',
-    live: 'https://paysum.io',
   },
   {
     href: '/dashboard',
     title: 'Dashboard',
-    description: 'Overview numbers, orders, and quiet panels.',
-    live: 'https://dashboard.paysum.io',
   },
 ]
