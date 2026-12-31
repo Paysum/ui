@@ -1,6 +1,6 @@
 <script lang="ts">
-  import Button from '$lib/components/button.svelte'
-  import Card from '$lib/components/card.svelte'
+  import Button from '#lib/components/button.svelte'
+  import Card from '#lib/components/card.svelte'
 
   const themes = [
     { name: 'Prism', note: 'Dark storefront, blue accent', ink: '#f4f4f5', wash: '#141416', accent: '#2563eb' },

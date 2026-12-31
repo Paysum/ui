@@ -1,9 +1,9 @@
 <script lang="ts">
-  import CodeSample from '$lib/CodeSample.svelte'
-  import Demo from '$lib/Demo.svelte'
-  import Installation from '$lib/Installation.svelte'
-  import Preview from '$lib/Preview.svelte'
-  import { docs } from '$lib/docs'
+  import CodeSample from '#lib/CodeSample.svelte'
+  import Demo from '#lib/Demo.svelte'
+  import Installation from '#lib/Installation.svelte'
+  import Preview from '#lib/Preview.svelte'
+  import { docs } from '#lib/docs'
 
   let { data } = $props()
   const doc = $derived(data.doc)

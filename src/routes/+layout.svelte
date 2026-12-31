@@ -1,8 +1,8 @@
 <script lang="ts">
   import '../app.css'
   import { page } from '$app/state'
-  import { docs, products } from '$lib/docs'
-  import Search from '$lib/Search.svelte'
+  import { docs, products } from '#lib/docs'
+  import Search from '#lib/Search.svelte'
 
   let { children } = $props()
   const path = $derived(page.url.pathname)

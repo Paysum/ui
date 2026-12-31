@@ -2,11 +2,11 @@
   import DollarSign from '@lucide/svelte/icons/dollar-sign'
   import ShoppingBag from '@lucide/svelte/icons/shopping-bag'
   import Users from '@lucide/svelte/icons/users'
-  import Badge from '$lib/components/badge.svelte'
-  import Button from '$lib/components/button.svelte'
-  import Card from '$lib/components/card.svelte'
-  import Stat from '$lib/components/stat.svelte'
-  import Table from '$lib/components/table.svelte'
+  import Badge from '#lib/components/badge.svelte'
+  import Button from '#lib/components/button.svelte'
+  import Card from '#lib/components/card.svelte'
+  import Stat from '#lib/components/stat.svelte'
+  import Table from '#lib/components/table.svelte'
 
   const orders = [
     { email: 'ada@studio.dev', item: 'Creative toolkit', amount: '$29.00', status: 'Paid' },

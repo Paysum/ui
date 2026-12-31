@@ -2,11 +2,11 @@
   import DollarSign from '@lucide/svelte/icons/dollar-sign'
   import ShoppingBag from '@lucide/svelte/icons/shopping-bag'
   import Users from '@lucide/svelte/icons/users'
-  import Badge from '$lib/components/badge.svelte'
-  import Button from '$lib/components/button.svelte'
-  import Card from '$lib/components/card.svelte'
-  import Input from '$lib/components/input.svelte'
-  import Stat from '$lib/components/stat.svelte'
+  import Badge from '#lib/components/badge.svelte'
+  import Button from '#lib/components/button.svelte'
+  import Card from '#lib/components/card.svelte'
+  import Input from '#lib/components/input.svelte'
+  import Stat from '#lib/components/stat.svelte'
 
   let email = $state('')
 </script>

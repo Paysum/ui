@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Installation from '$lib/Installation.svelte'
+  import Installation from '#lib/Installation.svelte'
 </script>
 
 <svelte:head>
