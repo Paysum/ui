@@ -1,5 +1,5 @@
 <script lang="ts">
-  import CodeSample from '$lib/CodeSample.svelte'
+  import CodeSample from '#lib/CodeSample.svelte'
 
   const copy = {
     svelte: `src/lib/components/button.svelte

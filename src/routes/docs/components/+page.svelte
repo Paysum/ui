@@ -1,6 +1,6 @@
 <script lang="ts">
-  import Demo from '$lib/Demo.svelte'
-  import { docs } from '$lib/docs'
+  import Demo from '#lib/Demo.svelte'
+  import { docs } from '#lib/docs'
 </script>
 
 <svelte:head>

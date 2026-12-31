@@ -1,8 +1,8 @@
 <script lang="ts">
-  import Badge from '$lib/components/badge.svelte'
-  import Button from '$lib/components/button.svelte'
-  import Card from '$lib/components/card.svelte'
-  import Input from '$lib/components/input.svelte'
+  import Badge from '#lib/components/badge.svelte'
+  import Button from '#lib/components/button.svelte'
+  import Card from '#lib/components/card.svelte'
+  import Input from '#lib/components/input.svelte'
 
   let email = $state('')
   let method = $state('card')

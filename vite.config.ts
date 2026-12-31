@@ -9,7 +9,6 @@ export default defineConfig({
   plugins: [
     tailwindcss(),
     sveltekit({
-      alias: { '$lib': 'src/lib' },
       preprocess: vitePreprocess(),
       adapter: adapterStatic({ pages: 'dist/public', precompress: true }),
     }),

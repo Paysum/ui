@@ -1,5 +1,5 @@
 import { error } from '@sveltejs/kit'
-import { docs } from '$lib/docs'
+import { docs } from '#lib/docs'
 import type { PageLoad } from './$types'
 
 export const entries = () => docs.map(({ slug }) => ({ slug }))
