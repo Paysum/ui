@@ -26,13 +26,13 @@
   </div>
 </section>
 
-<section class="mx-auto grid max-w-5xl gap-3 px-6 pb-20 lg:grid-cols-3">
+<section class="mx-auto grid max-w-5xl grid-cols-1 gap-3 px-6 pb-20 md:grid-cols-3">
   <Card><Stat icon={DollarSign} label="Revenue" value="$12,480" hint="Last 30 days" delta={6.4} /></Card>
   <Card><Stat icon={ShoppingBag} label="Orders" value="186" hint="Paid" delta={4.2} /></Card>
   <Card><Stat icon={Users} label="Customers" value="94" hint="With an order" /></Card>
 
-  <Card class="p-4 lg:col-span-2">
-    <div class="flex items-center justify-between gap-3">
+  <Card class="p-4 md:col-span-2">
+    <div class="flex flex-wrap items-center justify-between gap-3">
       <div>
         <p class="text-sm font-medium">Recent order</p>
         <p class="mt-1 text-[13px] text-ink-500">ada@studio.dev · Creative toolkit</p>

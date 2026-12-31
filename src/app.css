@@ -85,14 +85,62 @@ html {
   background: var(--background);
   color: var(--fg);
   color-scheme: light;
+  --ui-header-height: calc(3.5rem + 1px);
+  scroll-padding-block-start: calc(var(--ui-header-height) + 1rem);
+}
+
+/* Use the dashboard's dark surfaces. Store theme samples own their preview colors. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-scheme="light"]) {
+    color-scheme: dark;
+    --background: #1c1c1c;
+    --foreground: #f0f0f0;
+    --fg: var(--foreground);
+    --fg-inverse: var(--background);
+    --card: #242424;
+    --card-foreground: var(--foreground);
+    --surface: var(--card);
+    --surface-raised: #2a2a2a;
+    --surface-overlay: rgb(255 255 255 / 0.08);
+    --muted: var(--card);
+    --muted-foreground: #a3a3a3;
+    --accent: var(--surface-raised);
+    --line: #3a3a3a;
+    --line-strong: #454545;
+    --line-hover: #525252;
+    --input: var(--card);
+    --ring: #88b5ff;
+    --primary-text: #91baff;
+    --primary-subtle: rgb(59 130 246 / 0.18);
+    --success: oklch(0.72 0.11 158);
+    --warning: oklch(0.8 0.1 80);
+    --danger: oklch(0.69 0.14 25);
+    --info: oklch(0.74 0.08 252);
+    --ink-50: #fafafa;
+    --ink-100: #f2f2f2;
+    --ink-200: #e3e3e3;
+    --ink-300: #d1d1d1;
+    --ink-400: #a3a3a3;
+    --ink-500: #9a9a9a;
+    --ink-600: #7a7a7a;
+    --ink-700: #525252;
+    --ink-800: #3a3a3a;
+    --ink-900: #2c2c2c;
+    --ink-950: #242424;
+  }
 }
 
 body {
   margin: 0;
   min-height: 100vh;
+  min-height: 100dvh;
   font-family: var(--font-sans);
   font-size: 16px;
   -webkit-font-smoothing: antialiased;
+}
+
+:where(main, section, article, [data-slot="card"]) :where(h1, h2, h3, p, a) {
+  overflow-wrap: anywhere;
 }
 
 ::selection {
@@ -100,7 +148,18 @@ body {
   color: var(--fg);
 }
 
-:focus-visible {
-  outline: 2px solid color-mix(in oklab, var(--ring) 70%, transparent);
-  outline-offset: 2px;
+@layer base {
+  :focus-visible {
+    outline: 2px solid color-mix(in oklab, var(--ring) 70%, transparent);
+    outline-offset: 2px;
+  }
+}
+
+@media (forced-colors: active) {
+  :focus-visible { outline: 2px solid Highlight !important; }
+  [aria-pressed="true"], [aria-current="page"] { text-decoration: underline; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(button, a, input, [data-slot="button"]) { transition: none !important; }
 }

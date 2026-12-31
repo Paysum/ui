@@ -2,7 +2,7 @@
   import CodeSample from '$lib/CodeSample.svelte'
   import Demo from '$lib/Demo.svelte'
   import Preview from '$lib/Preview.svelte'
-  import { docs } from '$lib/docs'
+  import { componentFiles, docs } from '$lib/docs'
 
   let { data } = $props()
   const doc = $derived(data.doc)
@@ -15,7 +15,7 @@
   <title>{doc.title} · Paysum UI</title>
 </svelte:head>
 
-<div class="grid gap-12 xl:grid-cols-[minmax(0,48rem)_160px]">
+<div class="grid grid-cols-1 gap-12 xl:grid-cols-[minmax(0,48rem)_160px]">
   <article class="min-w-0">
     <h1 class="text-4xl font-semibold tracking-tight">{doc.title}</h1>
     <p class="mt-3 max-w-xl text-base leading-7 text-muted-foreground">{doc.description}</p>
@@ -26,18 +26,21 @@
       </Preview>
     </div>
 
-    <h2 id="installation" class="mt-14 scroll-mt-24 text-2xl font-semibold tracking-tight">Installation</h2>
+    <h2 id="installation" class="mt-14 text-2xl font-semibold tracking-tight">Installation</h2>
     <p class="mt-3 max-w-xl text-sm leading-6 text-muted-foreground">
-      Copy these files. Import the component from the path you copied it to.
+      Keep the relative paths below and include the design tokens from <code>src/app.css</code>
+      in your Tailwind CSS 4 stylesheet. The Svelte version uses <code>clsx</code> and <code>tailwind-merge</code>.
+      {#if doc.slug === 'button' || doc.slug === 'badge'}
+        Its variants also use <code>class-variance-authority</code>.
+      {:else if doc.slug === 'stat'}
+        Its icons use <code>@lucide/svelte</code>.
+      {/if}
     </p>
     <div class="mt-4 overflow-hidden rounded-xl border border-line">
-      <CodeSample
-        svelte={'src/lib/components/' + doc.slug + '.svelte\nsrc/lib/utils.ts'}
-        react={'registry/react/' + doc.slug + '.tsx\nregistry/react/utils.ts'}
-      />
+      <CodeSample {...componentFiles(doc.slug)} />
     </div>
 
-    <h2 id="usage" class="mt-14 scroll-mt-24 text-2xl font-semibold tracking-tight">Usage</h2>
+    <h2 id="usage" class="mt-14 text-2xl font-semibold tracking-tight">Usage</h2>
     <div class="mt-4 overflow-hidden rounded-xl border border-line">
       <CodeSample svelte={doc.usage.svelte} react={doc.usage.react} />
     </div>
@@ -50,7 +53,7 @@
         </a>
       {/if}
       {#if next}
-        <a href="/docs/{next.slug}" class="rounded-xl border border-line px-4 py-3 text-right text-sm hover:bg-muted sm:col-start-2">
+        <a href="/docs/{next.slug}" class="rounded-xl border border-line px-4 py-3 text-end text-sm hover:bg-muted sm:col-start-2">
           <span class="text-muted-foreground">Next</span>
           <span class="mt-1 block font-medium">{next.title}</span>
         </a>
@@ -60,10 +63,10 @@
 
   <aside class="hidden xl:block">
     <p class="text-sm font-medium">On this page</p>
-    <ul class="mt-3 space-y-2 text-sm text-muted-foreground">
-      <li><a class="hover:text-fg" href="#preview">Preview</a></li>
-      <li><a class="hover:text-fg" href="#installation">Installation</a></li>
-      <li><a class="hover:text-fg" href="#usage">Usage</a></li>
+    <ul class="mt-3 space-y-2 text-sm text-muted-foreground any-pointer-coarse:space-y-0">
+      <li><a class="inline-flex items-center hover:text-fg any-pointer-coarse:min-h-11" href="#preview">Preview</a></li>
+      <li><a class="inline-flex items-center hover:text-fg any-pointer-coarse:min-h-11" href="#installation">Installation</a></li>
+      <li><a class="inline-flex items-center hover:text-fg any-pointer-coarse:min-h-11" href="#usage">Usage</a></li>
     </ul>
   </aside>
 </div>

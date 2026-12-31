@@ -24,7 +24,7 @@
   <Button variant="outline" href="https://paysum.io">paysum.io</Button>
 </div>
 
-<div class="mt-6 grid gap-3 sm:grid-cols-3">
+<div class="mt-6 grid grid-cols-[repeat(auto-fit,minmax(min(100%,12rem),1fr))] gap-3">
   {#each themes as theme (theme.name)}
     <Card class="overflow-hidden">
       <div class="p-4" style:background={theme.wash} style:color={theme.ink}>
@@ -32,7 +32,7 @@
         <p class="mt-3 text-lg tracking-tight">Creative toolkit</p>
         <p class="mt-1 text-[13px] opacity-70">$29.00</p>
         <span
-          class="mt-4 inline-flex h-8 items-center rounded-md px-3 text-[13px] font-medium text-white"
+          class="mt-4 inline-flex min-h-8 items-center rounded-md px-3 text-[13px] font-medium text-white"
           style:background={theme.accent}
           style:color="#ffffff"
         >

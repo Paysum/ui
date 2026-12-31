@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority'
 
 export const badgeVariants = cva(
-  'inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-md border font-medium leading-none',
+  'inline-flex min-w-0 max-w-full items-center gap-1 whitespace-normal [overflow-wrap:anywhere] rounded-md border font-medium [&_svg]:shrink-0',
   {
     variants: {
       variant: {
@@ -14,8 +14,8 @@ export const badgeVariants = cva(
         outline: 'border-line-strong bg-transparent text-ink-300',
       },
       size: {
-        sm: 'h-[18px] px-1.5 text-[11px]',
-        default: 'h-5 px-1.5 text-xs',
+        sm: 'min-h-[18px] px-1.5 text-[11px] leading-[1.25]',
+        default: 'min-h-5 px-1.5 text-xs leading-[1.25]',
       },
     },
     defaultVariants: { variant: 'neutral', size: 'default' },

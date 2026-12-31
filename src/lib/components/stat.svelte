@@ -27,19 +27,19 @@
   })
 </script>
 
-<div data-slot="stat" class="min-w-0 p-4 text-left">
+<div data-slot="stat" class="min-w-0 p-4 text-start [overflow-wrap:anywhere]">
   <div class="flex items-center gap-2 text-xs font-medium text-ink-400">
     <Icon class="size-4 shrink-0 text-ink-500" />
-    <span class="truncate">{label}</span>
+    <span class="min-w-0">{label}</span>
   </div>
-  <div class="mt-1.5 flex items-baseline gap-2">
-    <span class="truncate text-[22px] leading-7 font-medium text-fg tabular-nums">{value}</span>
+  <div class="mt-1.5 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+    <span class="min-w-0 text-[22px] leading-7 font-medium text-fg tabular-nums">{value}</span>
     {#if delta != null && Number.isFinite(delta)}
-      <span class={cn('inline-flex items-center gap-0.5 text-xs font-medium tabular-nums', delta >= 0 ? 'text-success' : 'text-danger')}>
-        <DeltaIcon class="size-3" />
+      <span class={cn('inline-flex min-w-0 max-w-full items-center gap-0.5 text-xs font-medium tabular-nums', delta >= 0 ? 'text-success' : 'text-danger')}>
+        <DeltaIcon class="size-3 shrink-0" />
         {deltaLabel}
       </span>
     {/if}
   </div>
-  {#if hint}<p class="mt-1 truncate text-xs text-ink-500">{hint}</p>{/if}
+  {#if hint}<p class="mt-1 text-xs text-ink-500">{hint}</p>{/if}
 </div>

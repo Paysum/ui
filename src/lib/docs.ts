@@ -24,6 +24,16 @@ function source(files: Record<string, string>, name: string) {
   return match?.[1] ?? ''
 }
 
+export function componentFiles(slug: string) {
+  const svelte = [`src/lib/components/${slug}.svelte`]
+  if (slug === 'button' || slug === 'badge') svelte.push(`src/lib/components/${slug}-variants.ts`)
+  if (slug === 'button' || slug === 'input') svelte.push('src/lib/components/sizing.ts')
+  svelte.push('src/lib/utils.ts')
+  const react = [`registry/react/${slug}.tsx`]
+  if (slug !== 'stat') react.push('registry/react/utils.ts')
+  return { svelte: svelte.join('\n'), react: react.join('\n') }
+}
+
 export const docs: Doc[] = [
   {
     slug: 'button',
@@ -63,13 +73,13 @@ export function Pay() {
   let email = $state('')
 </script>
 
-<Input type="email" placeholder="you@example.com" bind:value={email} />`,
+<Input type="email" aria-label="Email" placeholder="you@example.com" bind:value={email} />`,
       react: `import { useState } from 'react'
 import { Input } from './input'
 
 export function Email() {
   const [email, setEmail] = useState('')
-  return <Input type="email" value={email} onChange={(event) => setEmail(event.target.value)} />
+  return <Input type="email" aria-label="Email" value={email} onChange={(event) => setEmail(event.target.value)} />
 }`,
     },
   },

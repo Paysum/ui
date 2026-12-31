@@ -17,7 +17,7 @@ export function Badge({
   return (
     <span
       className={cn(
-        'inline-flex h-5 items-center rounded-md border px-1.5 text-xs font-medium leading-none',
+        'inline-flex min-h-5 min-w-0 max-w-full items-center gap-1 whitespace-normal [&_svg]:shrink-0 [overflow-wrap:anywhere] rounded-md border px-1.5 text-xs font-medium leading-[1.25]',
         styles[variant],
         className,
       )}

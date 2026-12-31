@@ -19,8 +19,9 @@ export function Button({
   return (
     <button
       type={type}
+      data-slot="button"
       className={cn(
-        'inline-flex h-[36px] items-center justify-center gap-1.5 rounded-md px-3 text-[13px] font-medium transition-[color,background-color,border-color,scale] duration-150 active:scale-[0.96] disabled:pointer-events-none disabled:opacity-50',
+        'inline-flex min-h-[36px] min-w-0 max-w-full whitespace-normal [overflow-wrap:anywhere] any-pointer-coarse:min-h-[44px] items-center justify-center gap-1.5 [&_svg]:shrink-0 rounded-md px-3 text-[13px] font-medium transition-[color,background-color,border-color,scale] duration-150 active:scale-[0.96] motion-reduce:active:scale-100 motion-reduce:transition-none outline-hidden focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-offset-1 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50',
         styles[variant],
         className,
       )}

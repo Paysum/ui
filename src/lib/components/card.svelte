@@ -8,7 +8,7 @@
 
 <div
   data-slot="card"
-  class={cn('flex flex-col items-stretch rounded-[12px] border border-line bg-card text-card-foreground', className)}
+  class={cn('flex min-w-0 flex-col items-stretch [overflow-wrap:break-word] rounded-[12px] border border-line bg-card text-card-foreground', className)}
   {...rest}
 >
   {@render children?.()}
