@@ -23,7 +23,7 @@
 </div>
 
 <Card class="mt-6 max-w-md overflow-hidden">
-  <div class="flex items-center justify-between border-b border-line px-4 py-3">
+  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-line px-4 py-3">
     <p class="text-sm font-medium">Studio supply</p>
     <span class="rounded-full border border-line px-2.5 py-0.5 text-[13px] tabular-nums">$29.00</span>
   </div>
@@ -33,11 +33,11 @@
       Email
       <Input class="mt-1.5" type="email" placeholder="you@example.com" bind:value={email} />
     </label>
-    <fieldset class="space-y-2">
+    <fieldset class="min-w-0 space-y-2">
       <legend class="text-[13px] font-medium">Payment method</legend>
       {#each [{ id: 'card', label: 'Card' }, { id: 'crypto', label: 'Crypto' }] as item (item.id)}
         <label
-          class="flex items-center justify-between rounded-lg border px-3 py-2.5 text-sm {method === item.id
+          class="flex min-h-11 items-center justify-between gap-2 rounded-lg border px-3 py-2.5 text-sm {method === item.id
             ? 'border-primary bg-primary/5'
             : 'border-line'}"
         >

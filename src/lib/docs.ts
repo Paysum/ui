@@ -59,13 +59,13 @@ export function Pay() {
   let email = $state('')
 </script>
 
-<Input type="email" placeholder="you@example.com" bind:value={email} />`,
+<Input type="email" aria-label="Email" placeholder="you@example.com" bind:value={email} />`,
       react: `import { useState } from 'react'
 import { Input } from './input'
 
 export function Email() {
   const [email, setEmail] = useState('')
-  return <Input type="email" value={email} onChange={(event) => setEmail(event.target.value)} />
+  return <Input type="email" aria-label="Email" value={email} onChange={(event) => setEmail(event.target.value)} />
 }`,
     },
   },

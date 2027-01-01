@@ -29,23 +29,23 @@
   <Button variant="outline" href="https://dashboard.paysum.io">Open dashboard</Button>
 </div>
 
-<div class="mt-6 grid gap-3 sm:grid-cols-3">
+<div class="mt-6 grid grid-cols-[repeat(auto-fit,minmax(min(100%,10rem),1fr))] gap-3">
   <Card><Stat icon={DollarSign} label="Revenue" value="$12,480" hint="Last 30 days" /></Card>
   <Card><Stat icon={ShoppingBag} label="Orders" value="186" hint="Paid" /></Card>
   <Card><Stat icon={Users} label="Customers" value="94" hint="With an order" /></Card>
 </div>
 
 <Card class="mt-4 overflow-hidden">
-  <div class="flex items-center justify-between border-b border-line px-4 py-3">
+  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-line px-4 py-3">
     <p class="text-sm font-medium">Recent orders</p>
     <Button variant="ghost" href="https://dashboard.paysum.io">View all</Button>
   </div>
-  <Table>
+  <Table aria-label="Recent orders">
     <thead class="text-[13px] text-muted-foreground">
       <tr class="border-b border-line">
         <th class="px-4 py-2 font-medium">Customer</th>
         <th class="px-4 py-2 font-medium">Status</th>
-        <th class="px-4 py-2 text-right font-medium">Amount</th>
+        <th class="px-4 py-2 text-end font-medium">Amount</th>
       </tr>
     </thead>
     <tbody>
@@ -56,9 +56,9 @@
             <div class="text-xs text-muted-foreground">{order.item}</div>
           </td>
           <td class="px-4 py-2.5">
-            <Badge variant={order.status === 'Paid' ? 'success' : 'warning'}>{order.status}</Badge>
+            <Badge class="whitespace-nowrap" variant={order.status === 'Paid' ? 'success' : 'warning'}>{order.status}</Badge>
           </td>
-          <td class="px-4 py-2.5 text-right tabular-nums">{order.amount}</td>
+          <td class="px-4 py-2.5 text-end whitespace-nowrap tabular-nums">{order.amount}</td>
         </tr>
       {/each}
     </tbody>

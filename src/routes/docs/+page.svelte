@@ -18,9 +18,9 @@
 
   <h2 class="mt-12 text-2xl font-semibold tracking-tight">Next</h2>
   <ul class="mt-4 divide-y divide-line border-y border-line text-sm">
-    <li><a class="flex items-center justify-between py-3 hover:underline" href="/docs/components">Components <span class="text-muted-foreground">Button, input, card, badge, stat</span></a></li>
-    <li><a class="flex items-center justify-between py-3 hover:underline" href="/checkout">Checkout <span class="text-muted-foreground">The embed a buyer opens</span></a></li>
-    <li><a class="flex items-center justify-between py-3 hover:underline" href="/themes">Themes <span class="text-muted-foreground">Prism, Aurum, Studio</span></a></li>
-    <li><a class="flex items-center justify-between py-3 hover:underline" href="/dashboard">Dashboard <span class="text-muted-foreground">Numbers and recent orders</span></a></li>
+    <li><a class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-3 hover:underline" href="/docs/components">Components <span class="text-muted-foreground">Button, input, card, badge, stat</span></a></li>
+    <li><a class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-3 hover:underline" href="/checkout">Checkout <span class="text-muted-foreground">The embed a buyer opens</span></a></li>
+    <li><a class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-3 hover:underline" href="/themes">Themes <span class="text-muted-foreground">Prism, Aurum, Studio</span></a></li>
+    <li><a class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-3 hover:underline" href="/dashboard">Dashboard <span class="text-muted-foreground">Numbers and recent orders</span></a></li>
   </ul>
 </article>

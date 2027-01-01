@@ -1,3 +1,3 @@
-/** Same control size as the dashboard and checkout. */
-export const controlHeight = 'h-[36px] pointer-coarse:h-[40px]'
-export const controlSquare = 'size-[36px] pointer-coarse:size-[40px]'
+/** Keep the registry’s larger touch targets available on hybrid devices. */
+export const controlHeight = 'min-h-[36px] any-pointer-coarse:min-h-[44px]'
+export const controlSquare = 'size-[36px] any-pointer-coarse:size-[44px]'
